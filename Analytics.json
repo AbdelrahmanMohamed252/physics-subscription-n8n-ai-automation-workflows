@@ -1,0 +1,146 @@
+{
+  "name": "Analytics",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                4
+              ],
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3517dee2-1ea4-4d9c-ae60-a7f4360233c1",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f7228bb6-2664-4e5f-882b-6e7b1b397ad1",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "write google id",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const students = $input.all().map(item => item.json);\n\nconst stats = {\n  total: students.length,\n  subscribed: 0,\n  interested: 0,\n  not_continuing: 0,\n  undecided: 0\n};\n\nfor (const student of students) {\n  if (stats[student.status] !== undefined) {\n    stats[student.status]++;\n  }\n}\n\nstats.conversion_rate = stats.total > 0\n  ? Number((stats.subscribed / stats.total * 100).toFixed(2))\n  : 0;\n\nstats.report = `📈 التقرير الدوري للاشتراكات\n\n👨‍🎓 إجمالي الطلاب: ${stats.total}\n\n✅ المشتركين: ${stats.subscribed}\n🟡 المهتمين: ${stats.interested}\n🔴 غير المستمرين: ${stats.not_continuing}\n🟠 لم يقرروا: ${stats.undecided}\n\nنسبة التحويل: ${stats.conversion_rate}%`;\n\nreturn [{ json: stats }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "49629c70-fdc8-4679-a5d1-c8db9e0ab577",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "1235220632",
+        "text": "={{ $json.report }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "a28ab763-c852-4de0-ae5a-145656e145a5",
+      "name": "Send a text message",
+      "webhookId": "04e84466-2d36-4c2a-9bee-cb686a4715c8",
+      "credentials": {
+        "telegramApi": {
+          "id": "write google id",
+          "name": "Telegram account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "2bcdd533-f81a-436b-b7f4-2cce1d8136b6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  },
+  "nodeGroups": [],
+  "id": "MB1vNu1KMwO3vq0f",
+  "tags": []
+}

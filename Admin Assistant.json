@@ -1,0 +1,822 @@
+{
+  "name": "Admin Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "69ae01c5-fc54-4f34-939e-e08c068d246b",
+      "name": "Telegram Trigger",
+      "webhookId": "f3b8d8bc-c559-4c3f-b3f8-8575993066ab",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "36820c16-f02b-4a5e-923e-e479c4f23384",
+              "leftValue": "={{ $json.message.from.id }}",
+              "rightValue": 1235220632,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1150b1bd-859a-46d0-a611-a18666936967",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "⛔ Access denied. Admin only",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        192
+      ],
+      "id": "d67124ad-5220-40b9-92df-d1ebb752b64e",
+      "name": "Send a text message",
+      "webhookId": "6d667928-5e7a-44d5-87e3-17a9b8670b31",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/stats",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bdc0602b-f096-41be-874a-a428843a56af"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "stats"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "52bbc7c6-132a-4dc5-be86-66cdd0ddb527",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/interested",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "interested"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "66a7d6aa-fcb7-4c13-971d-35015993310d",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/subscribed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "subscribed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d5365e2f-b517-49d3-b93c-5da533866659",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/undecided",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "undecided"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5f3a607b-b815-45ac-9313-04a19920d4e1",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/not_continuing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "not_continuing"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ee9bc000-6bd7-4c93-966b-177040970705",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/student",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "student"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f7bf1a0f-62f3-4dc1-b5a5-302092e095ff",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help (list all commands)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        432,
+        -304
+      ],
+      "id": "1eb48f93-e68e-4e94-b9ee-3a9d5316af5a",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "📋 أوامر الإدارة المتاحة: /stats - إحصائيات الطلاب ونسبة الاشتراك /subscribed - قائمة المشتركين /interested - قائمة المهتمين /undecided - قائمة من لم يقرروا بعد /not_continuing - قائمة غير المستمرين /student 12345 - البحث عن طالب برقم الـ ID",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        656,
+        160
+      ],
+      "id": "866741b8-0fa5-4c0e-9d45-322d72ae71a7",
+      "name": "Send a text message1",
+      "webhookId": "d4334271-2715-43cf-866d-63cce370f864",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -1424
+      ],
+      "id": "61116526-d32a-4303-ac55-f32b0b5f0b81",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\nconst total = rows.length;\n\nconst subscribed = rows.filter(r => r.status === 'subscribed').length;\nconst interested = rows.filter(r => r.status === 'interested').length;\nconst notContinuing = rows.filter(r => r.status === 'not_continuing').length;\nconst undecided = rows.filter(r => r.status === 'undecided').length;\n\nconst rate = total > 0 ? Math.round((subscribed / total) * 100) : 0;\n\nconst report = `📊 تقرير الاشتراكات\n\n👨‍🎓 إجمالي الطلاب: ${total}\n\n✅ المشتركين: ${subscribed}\n🟡 المهتمين: ${interested}\n🔴 غير المستمرين: ${notContinuing}\n🟠 لم يقرروا: ${undecided}\n\nنسبة الاشتراك: ${rate}%`;\n\nreturn [{ json: { report } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        -1424
+      ],
+      "id": "ba3c7506-4dfc-4559-90e3-fe865b64d5ce",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.report }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        -1424
+      ],
+      "id": "f4601a0c-8db4-4926-a070-e046a477ea03",
+      "name": "Send a text message2",
+      "webhookId": "a51f6f34-d29d-4676-9d72-d9e97593c900",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "interested"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        -1216
+      ],
+      "id": "3175f169-1e84-415a-b7b5-f46d882c998f",
+      "name": "Get row(s) in sheet1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+}
+
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r.chat_id);\nif (rows.length === 0) {\n  return [{ json: { message: \"لا يوجد طلاب في هذه القائمة حالياً.\" } }];\n}\nconst list = rows.map((r, i) => `${i + 1}. ${r.name || 'بدون اسم'} (${r.chat_id})\\n   السبب: ${r.reason || '-'}`).join('\\n\\n');\nreturn [{ json: { message: `📋 القائمة (${rows.length}):\\n\\n${list}` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        -1216
+      ],
+      "id": "87dbbf34-d428-4e2d-958d-413e9c9c56d1",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        -1216
+      ],
+      "id": "f3e1e0d0-ed88-483b-af46-f68c4f6d6463",
+      "name": "Send a text message3",
+      "webhookId": "0841b598-41bc-4ce7-89b0-c438454703d9",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "subscribed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        -1040
+      ],
+      "id": "5c80fa02-e465-421b-a2f2-589421c4e264",
+      "name": "Get row(s) in sheet2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "undecided"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -832
+      ],
+      "id": "4fd004eb-ebcb-45c4-8863-3ddb11477d05",
+      "name": "Get row(s) in sheet3",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "not_continuing"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -640
+      ],
+      "id": "39e0ace5-5870-424f-8b67-c223788aafa5",
+      "name": "Get row(s) in sheet4",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "chat_id",
+              "lookupValue": "={{ $json.message.text.replace('/student ', '').trim() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        -80
+      ],
+      "id": "804c79c3-0871-421d-8d61-f7285850c258",
+      "name": "Get row(s) in sheet5",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.chat_id ? `👤 بيانات الطالب:\\nالاسم: ${$json.name}\\nID: ${$json.chat_id}\\nالحالة: ${$json.status}\\nالسبب: ${$json.reason}\\nآخر تحديث: ${$json.last_update}` : '❌ لم يتم العثور على طالب بهذا الرقم.' }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        -80
+      ],
+      "id": "a6efb621-f66b-4761-bf8f-c365e917dfd4",
+      "name": "Send a text message4",
+      "webhookId": "56141a30-c4d1-425e-8952-4ceab683a8b8",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet5": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "6c7b3de8-2433-40cd-b331-36a92c3553e2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    //instanceId": "eb13bf2758bca820832dfe0c77d90d3fbb32b402f77e058346f7247d5e36fb00"
+  },
+  "nodeGroups": [],
+  "id": "fQfoShSW3ojQJLa9",
+  "tags": []
+}

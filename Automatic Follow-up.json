@@ -1,0 +1,454 @@
+{
+  "name": "Automatic Follow-up",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "id": "b2a9f3ae-9c93-47e5-bb14-1eed9952ce61",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "options": {}
+      },
+      "id": "f8d41ead-df95-4e3b-98de-2f7f32262f23",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "write google id",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "186a362f-11ec-4861-84ac-c873b7d8b986",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "interested",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "6ec213c5-b3ae-446b-adc0-14418f108b90",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "143dbf81-1f15-480f-9a34-31b385c60a37",
+              "leftValue": "={{ $json.last_followup }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "86dbfa84-42ad-4cc3-9596-7700536cb27f",
+              "leftValue": "={{ $json.last_followup }}",
+              "rightValue": "={{ $now.minus({ days: 3 }).toISO() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "before"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "9f3e8819-3865-4cbc-ab50-763d8eee8d91",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        704,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=أهلاً يا {{ $json.name || 'بطل' }} ❤️\n\nكنت حابب أطمنك لو لسه مهتم بالاشتراك\nفي كورس الفيزياء.\n\nلو محتاج تعرف أي تفاصيل عن المواعيد\nأو المجموعات أنا موجود أساعدك.\n\nلو مش حابب يوصلك تذكير تاني، ابعتلي \"إلغاء التذكير\".\nبالتوفيق يا بطل ❤️\n",
+        "additionalFields": {}
+      },
+      "id": "ae68813d-8d6b-4b2a-abe7-fac3487b574a",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        928,
+        -128
+      ],
+      "webhookId": "263b849a-ac78-4506-b4db-8829211acc67",
+      "credentials": {
+        "telegramApi": {
+          "id": "write telegram id",
+          "name": "second Telegram account "
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1028206040,
+          "mode": "list",
+          "cachedResultName": "subscribers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1028206040"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $json.result.chat.id }}",
+            "last_followup": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_update",
+              "displayName": "last_update",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payment_verified",
+              "displayName": "payment_verified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_followup",
+              "displayName": "last_followup",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "96ac8f3d-c625-4ed0-826f-3d7bfe005fb8",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        -128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "write the google id",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI",
+          "mode": "list",
+          "cachedResultName": "Physics_Student_Management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1294398430,
+          "mode": "list",
+          "cachedResultName": "followups",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iUoif_kRRumDkxLwifgxPfllQTmkcL1SgjHUAoXa7wI/edit#gid=1294398430"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Send a text message').item.json.result.chat.id }}",
+            "name": "={{ $('Send a text message').item.json.result.chat.first_name }}",
+            "sent_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sent_at",
+              "displayName": "sent_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "result",
+              "displayName": "result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7d0cdfb3-f18e-4817-b88e-993ba29c6b50",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        -128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "write the google id",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a93f755c-539d-45c3-91f1-c8f462299a7d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  },
+  "nodeGroups": [],
+  "id": "yCz2lRO0P3dCp48s",
+  "tags": []
+}
